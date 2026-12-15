@@ -241,8 +241,23 @@ elseif(ament_cmake_FOUND)
   pcap
   ${GeographicLib_LIBRARIES}
   )
-  ament_target_dependencies(${library_name}
-  ${dependencies}
+  target_link_libraries(${library_name}
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rclcpp_components::component_manager
+  ${diagnostic_msgs_TARGETS}
+  diagnostic_updater::diagnostic_updater
+  ${nmea_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${gps_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  tf2::tf2
+  tf2_eigen::tf2_eigen
+  tf2_geometry_msgs::tf2_geometry_msgs
+  tf2_ros::tf2_ros
+  tf2_ros::static_transform_broadcaster_node
+  ${geographic_msgs_TARGETS}
   )
 
   if(${rosidl_cmake_VERSION} VERSION_LESS 2.5.0)
@@ -262,8 +277,23 @@ elseif(ament_cmake_FOUND)
   target_link_libraries(${executable_name}
   ${library_name}
   )
-  ament_target_dependencies(${executable_name}
-  ${dependencies}
+  target_link_libraries(${executable_name}
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rclcpp_components::component_manager
+  ${diagnostic_msgs_TARGETS}
+  diagnostic_updater::diagnostic_updater
+  ${nmea_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${gps_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  tf2::tf2
+  tf2_eigen::tf2_eigen
+  tf2_geometry_msgs::tf2_geometry_msgs
+  tf2_ros::tf2_ros
+  tf2_ros::static_transform_broadcaster_node
+  ${geographic_msgs_TARGETS}
   )
 
   rclcpp_components_register_nodes(${library_name} "rosaic_node::ROSaicNode")

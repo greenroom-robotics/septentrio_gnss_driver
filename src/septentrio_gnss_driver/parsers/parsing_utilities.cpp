@@ -36,7 +36,7 @@
 // Boost
 #include <boost/spirit/include/qi_binary.hpp>
 #include <geometry_msgs/msg/quaternion.hpp>
-#include <tf2/LinearMath/Quaternion.h>
+#include <tf2/LinearMath/Quaternion.hpp>
 /**
  * @file parsing_utilities.cpp
  * @brief Declares utility functions used when parsing messages
